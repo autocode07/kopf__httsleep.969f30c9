@@ -178,7 +178,6 @@ class HttSleeper(object):
                     expression = jsonpath_rw.parse(jsonpath['expression'])
                 else:
                     expression = jsonpath['expression']
-                value = jsonpath['value']
                 results = expression.find(response.json())
                 if not results:
                     return False
