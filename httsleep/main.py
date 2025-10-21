@@ -120,6 +120,7 @@ class HttSleeper(object):
 
     @property
     def alarms(self):
+        """TODO: Implement this function"""
         return self._alarms
 
     @alarms.setter
