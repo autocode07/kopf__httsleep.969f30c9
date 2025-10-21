@@ -134,36 +134,6 @@ class HttSleeper(object):
     def until(self, value):
         return self._set_conditions('until', value)
 
-    def run(self):
-        """
-        Polls the endpoint until either:
-
-        * a success condition in ``self.until`` is reached, in which case a
-          :class:`requests.Request` object is returned
-        * an error condition in ``self.alarms`` is encountered, in which case an
-          :class:`Alarm` exception is raised
-        * ``self.max_retries`` is reached, in which case a :class:`StopIteration` exception
-          is raised
-
-        :return: :class:`requests.Response` object.
-        """
-        while True:
-            try:
-                response = self.session.send(self.request.prepare(), verify=self.verify)
-                for condition in self.alarms:
-                    if self.meets_condition(response, condition):
-                        raise Alarm(response, condition)
-                if any([self.meets_condition(response, condition) for condition in self.until]):
-                    return response
-            except self.ignore_exceptions as e:
-                self.log.info('Ignoring exception: {}'.format(e))
-            if self.max_retries is not None:
-                self.max_retries -= 1
-                if self.max_retries <= 0:
-                    raise StopIteration("Maximum number of retries reached")
-            self.log.info('Not ready, waiting {} seconds...'.format(self.polling_interval))
-            sleep(self.polling_interval)
-
     @staticmethod
     def meets_condition(response, condition):
         if condition.get('status_code') and response.status_code != condition['status_code']:
