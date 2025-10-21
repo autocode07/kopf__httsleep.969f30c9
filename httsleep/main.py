@@ -104,10 +104,6 @@ class HttSleeper(object):
                 if not condition:
                     # ignore empty dicts
                     continue
-                for key in condition:
-                    if key not in VALID_CONDITIONS:
-                        raise ValueError(
-                            'Invalid key "{}" in condition: {}'.format(key, condition))
                 if condition.get('status_code'):
                     condition['status_code'] = int(condition['status_code'])
                 # TODO: Add validation for jsonpath
