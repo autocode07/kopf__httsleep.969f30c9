@@ -14,7 +14,7 @@ DEFAULT_MAX_RETRIES = 50
 VALID_CONDITIONS = ['status_code', 'json', 'jsonpath', 'text', 'callback']
 
 
-class HttSleeper(object):
+class HttSleeper():
     """
     :param url_or_request: either a string containing the URL to be polled,
                            or a :class:`requests.Request` object.
