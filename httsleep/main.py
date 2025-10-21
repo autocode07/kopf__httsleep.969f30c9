@@ -47,53 +47,9 @@ class HttSleeper(object):
     ``url_or_request`` must be provided, along with at least one success condition (``until``).
 
     """
-    def __init__(self, url_or_request, until=None, alarms=None,
-                 status_code=None, json=None, jsonpath=None, text=None, callback=None,
-                 auth=None, headers=None, verify=True,
-                 polling_interval=DEFAULT_POLLING_INTERVAL,
-                 max_retries=DEFAULT_MAX_RETRIES,
-                 ignore_exceptions=None,
-                 loglevel=logging.ERROR):
-        if status_code or json or jsonpath or text or callback:
-            msg = ("The shorthand kwargs status_code, json, jsonpath, text"
-                   " and callback are deprecated and will soon be removed.")
-            warnings.warn(msg, DeprecationWarning)
-        if isinstance(url_or_request, string_types):
-            self.request = requests.Request(
-                method='GET', url=url_or_request, auth=auth, headers=headers)
-        elif isinstance(url_or_request, requests.Request):
-            self.request = url_or_request
-        else:
-            raise ValueError('url_or_request must be a string containing a URL'
-                             ' or a requests.Request object')
-
-        if ignore_exceptions:
-            self.ignore_exceptions = tuple(ignore_exceptions)
-        else:
-            self.ignore_exceptions = tuple()
-
-        if max_retries is not None:
-            self.max_retries = int(max_retries)
-        else:
-            self.max_retries = None
-
-        if until is None and not (status_code or json or jsonpath or text or callback):
-            msg = ("No success conditions provided! Either the 'until' kwarg"
-                   " or one of the individual condition kwargs must be provided.")
-            raise ValueError(msg)
-        elif until is None:
-            until = []
-            condition = {'status_code': status_code, 'json': json,
-                         'jsonpath': jsonpath, 'text': text, 'callback': callback}
-            until.append({k: v for k, v in condition.items() if v})
-
-        self.verify = verify
-        self.until = until
-        self.alarms = alarms
-        self.polling_interval = int(polling_interval)
-        self.session = requests.Session()
-        self.log = logging.getLogger()
-        self.log.setLevel(loglevel)
+    @alarms.setter
+    def alarms(self, value):
+        return self._set_conditions('alarms', value)
 
     def _set_conditions(self, attribute, conditions):
         value = []
