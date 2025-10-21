@@ -124,7 +124,8 @@ class HttSleeper(object):
 
     @alarms.setter
     def alarms(self, value):
-        return self._set_conditions('alarms', value)
+        """TODO: Implement this function"""
+        pass
 
     @property
     def until(self):
