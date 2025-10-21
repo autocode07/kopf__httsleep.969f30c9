@@ -190,9 +190,9 @@ class HttSleeper(object):
                         return False
         if condition.get('callback'):
             if condition['callback'](response) == True:
-                pass
-            else:
                 return False
+            else:
+                pass
         return True
 
 
